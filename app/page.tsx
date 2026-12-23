@@ -1,69 +1,264 @@
-import Image from "next/image";
+
+"use client";
+
+import { SetStateAction, useEffect, useState } from "react";
+
+const NAME = "Kalla";
 
 export default function Home() {
+  const [screen, setScreen] = useState("loading");
+  const [blown, setBlown] = useState(false);
+  const [letterOpen, setLetterOpen] = useState(false);
+
+  useEffect(() => {
+    const timer = setTimeout(() => setScreen("candle"), 2500);
+    return () => clearTimeout(timer);
+  }, []);
+
+  function go(page: SetStateAction<string>) {
+    setScreen(page);
+    setLetterOpen(false);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function blowCandle() {
+    if (blown) return;
+    setBlown(true);
+    setTimeout(() => go("home"), 2800);
+  }
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
+    <main className="app">
+      <div className="floating flower flower-one">✿</div>
+      <div className="floating flower flower-two">♡</div>
+      <div className="floating flower flower-three">✧</div>
+      <div className="floating flower flower-four">🌷</div>
+
+      {screen === "loading" && (
+        <section className="screen loading-screen">
+          <div className="loading-bow">🎀</div>
+          <p className="eyebrow">A LITTLE SURPRISE FOR YOU</p>
+          <h1 className="loading-title">
+            Something lovely<br />is coming...
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+          <div className="loader">
+            <div className="loader-progress" />
+          </div>
+          <p className="loading-text">PREPARING YOUR SPECIAL DAY ♡</p>
+        </section>
+      )}
+
+      {screen === "candle" && (
+        <section className="screen candle-screen">
+          <div className="candle-sparkle">✧ ♡ ✧</div>
+
+          {!blown ? (
+            <>
+              <p className="eyebrow">TODAY IS ALL ABOUT YOU</p>
+              <h1 className="candle-title">
+                Happy Birthday,<br />
+                <span>{NAME}!</span>
+              </h1>
+
+              <p className="description">
+                Before we start, close your eyes
+                and make a little wish...
+              </p>
+
+              <div className="birthday-cake">
+                <div className="candle">
+                  <div className="flame">🔥</div>
+                  <div className="candle-stick" />
+                </div>
+                <div className="cake-top">
+                  <span>♡</span>
+                  <span>♡</span>
+                  <span>♡</span>
+                </div>
+                <div className="cake-layer cake-layer-one" />
+                <div className="cake-layer cake-layer-two" />
+                <div className="cake-plate" />
+              </div>
+
+              <p className="wish-hint">
+                Make a wish, then blow your candle!
+              </p>
+
+              <button className="primary-button blow-button"
+                onClick={blowCandle}>
+                Blow the Candle ♡
+              </button>
+            </>
+          ) : (
+            <div className="wish-success">
+              <div className="confetti">🎉 ✨ 🎊</div>
+              <div className="extinguished-cake">🎂</div>
+              <h1 className="candle-title">
+                Your wish<br />
+                <span>is on its way!</span>
+              </h1>
+              <p className="description">
+                May every beautiful little wish
+                in your heart come true, Kalla. ♡
+              </p>
+              <div className="success-hearts">♡ ♥ ♡ ♥ ♡</div>
+            </div>
+          )}
+        </section>
+      )}
+
+      {screen === "home" && (
+        <section className="screen home-screen">
+          <div className="top-pill">♡ A SPECIAL DAY FOR YOU ♡</div>
+
+          <div className="home-art">
+            <span>🎀</span>
+            <span>🎂</span>
+            <span>🎀</span>
+          </div>
+
+          <p className="eyebrow">A LITTLE WEBSITE MADE WITH LOVE</p>
+
+          <h1 className="main-title">
+            It's Your<br />
+            <span>Birthday, Kalla!</span>
+          </h1>
+
+          <p className="description">
+            Today is all about you, your happiness,
+            and all the beautiful things you deserve.
           </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+
+          <button className="primary-button"
+            onClick={() => go("menu")}>
+            Open Your Surprise ♡
+          </button>
+
+          <p className="bottom-note">made specially for Kalla</p>
+        </section>
+      )}
+
+      {screen === "menu" && (
+        <section className="screen menu-screen">
+          <p className="eyebrow">WELCOME TO YOUR SPECIAL DAY</p>
+
+          <h1 className="section-title">
+            Hello, <span>{NAME}!</span>
+          </h1>
+
+          <p className="description">
+            I have prepared a few little surprises.
+            Choose one and open it! ♡
+          </p>
+
+          <div className="gift-list">
+            <button className="gift-card letter-card"
+              onClick={() => go("letter")}>
+              <div className="gift-emoji">💌</div>
+              <div>
+                <h3>Birthday Letter</h3>
+                <p>A little message from my heart</p>
+              </div>
+              <span className="card-arrow">↗</span>
+            </button>
+
+            <button className="gift-card wishes-card"
+              onClick={() => go("wishes")}>
+              <div className="gift-emoji">🌷</div>
+              <div>
+                <h3>My Wishes</h3>
+                <p>Beautiful things I wish for you</p>
+              </div>
+              <span className="card-arrow">↗</span>
+            </button>
+          </div>
+        </section>
+      )}
+
+      {screen === "letter" && (
+        <section className="screen letter-screen">
+          <p className="eyebrow">A LITTLE MESSAGE FOR YOU</p>
+          <h1 className="section-title">Birthday Letter</h1>
+
+          <p className="description">
+            There's something I want you to read...
+          </p>
+
+          {!letterOpen ? (
+            <button className="envelope"
+              onClick={() => setLetterOpen(true)}
+              aria-label="Open birthday letter">
+              <span className="envelope-heart">♡</span>
+              <span className="envelope-flap" />
+              <span className="envelope-hint">tap to open ♡</span>
+            </button>
+          ) : (
+            <article className="letter-paper">
+              <div className="letter-decoration">♡ ✿ ♡</div>
+              <h2>Dear Kalla,</h2>
+              <p>Happy Birthday, sweetheart! ♡</p>
+              <p>
+                Today is such a beautiful day because it's
+                the day someone as special as you came into this world.
+              </p>
+              <p>
+                I hope life treats you gently. I hope you find
+                happiness in the smallest things, courage in
+                difficult moments, and love wherever you go.
+              </p>
+              <p>
+                Never stop dreaming, never stop growing, and
+                never forget how precious you are.
+              </p>
+              <p>
+                You deserve beautiful days, warm hugs, genuine
+                smiles, and everything your heart has been wishing for.
+              </p>
+              <p>
+                Once again, happy birthday!
+                I'm so glad you exist. ♡
+              </p>
+              <div className="letter-sign">
+                With love,<br />
+                Your special someone ♡
+              </div>
+            </article>
+          )}
+
+        </section>
+      )}
+
+      {screen === "wishes" && (
+        <section className="screen wishes-screen">
+          <p className="eyebrow">A NEW CHAPTER BEGINS</p>
+          <h1 className="section-title">My Wishes ♡</h1>
+
+          <p className="description">
+            A few little wishes for your new age.
+          </p>
+
+          <div className="wishes-paper">
+            <h2>Dear Kalla...</h2>
+            {[
+              ["🌸", "May your days be filled with endless happiness."],
+              ["✨", "May all your dreams slowly become reality."],
+              ["💗", "May you always be surrounded by genuine love."],
+              ["🦋", "May you grow into the person you dream of becoming."],
+              ["🌷", "May you always find reasons to smile."],
+              ["🎀", "And may you never forget to love yourself."],
+            ].map(([emoji, wish], index) => (
+              <div className="wish-item" key={index}>
+                <span>{emoji}</span>
+                <p>{wish}</p>
+              </div>
+            ))}
+          </div>
+
+          <div className="final-message">
+            You deserve all the lovely things in this universe ♡
+          </div>
+        </section>
+      )}
+    </main>
   );
 }
