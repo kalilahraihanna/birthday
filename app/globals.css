@@ -952,3 +952,26 @@ button {
     transition-duration: .01ms !important;
   }
 }
+
+/* SWIPE NAVIGATION */
+
+.app {
+  touch-action: pan-y;
+  overscroll-behavior-x: contain;
+}
+
+.screen {
+  animation: pageSlideIn .45s ease;
+}
+
+@keyframes pageSlideIn {
+  from {
+    opacity: 0.7;
+    transform: translateX(15px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}

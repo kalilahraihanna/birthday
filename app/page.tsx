@@ -1,11 +1,48 @@
 
 "use client";
 
-import { SetStateAction, useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const NAME = "Kalla";
 
 export default function Home() {
+  const history = useRef<string[]>([]);
+  const touchStartX = useRef(0);
+  const touchStartY = useRef(0);
+
+  function goBack() {
+    if (history.current.length === 0) return;
+
+    const previousScreen = history.current.pop();
+
+    if (previousScreen) {
+      setScreen(previousScreen);
+      setLetterOpen(false);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  }
+
+  function handleTouchStart(e: React.TouchEvent<HTMLElement>) {
+    touchStartX.current = e.touches[0].clientX;
+    touchStartY.current = e.touches[0].clientY;
+  }
+
+  function handleTouchEnd(e: React.TouchEvent<HTMLElement>) {
+    const endX = e.changedTouches[0].clientX;
+    const endY = e.changedTouches[0].clientY;
+
+    const deltaX = endX - touchStartX.current;
+    const deltaY = endY - touchStartY.current;
+
+    // Harus berupa geseran horizontal, bukan scroll vertikal
+    if (
+      deltaX > 85 &&
+      Math.abs(deltaX) > Math.abs(deltaY) * 1.3
+    ) {
+      goBack();
+    }
+  }
+
   const [screen, setScreen] = useState("loading");
   const [blown, setBlown] = useState(false);
   const [letterOpen, setLetterOpen] = useState(false);
@@ -15,10 +52,18 @@ export default function Home() {
     return () => clearTimeout(timer);
   }, []);
 
-  function go(page: SetStateAction<string>) {
+  function go(page: string) {
+    if (page === screen) return;
+
+    history.current.push(screen);
+
     setScreen(page);
     setLetterOpen(false);
-    window.scrollTo({ top: 0, behavior: "smooth" });
+
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth",
+    });
   }
 
   function blowCandle() {
@@ -28,7 +73,11 @@ export default function Home() {
   }
 
   return (
-    <main className="app">
+    <main
+      className="app"
+      onTouchStart={handleTouchStart}
+      onTouchEnd={handleTouchEnd}
+    >
       <div className="floating flower flower-one">✿</div>
       <div className="floating flower flower-two">♡</div>
       <div className="floating flower flower-three">✧</div>
